@@ -1850,8 +1850,8 @@ body {
   display: block;
   border: 0;
   border-radius: 0;
-  /* Noticeable motion under a cream wash; text stays readable */
-  opacity: 0.30;
+  /* Stronger film presence; type stays readable via wash + text shadow */
+  opacity: 0.58;
   z-index: 1;
 }
 
@@ -1863,15 +1863,35 @@ body {
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(243, 236, 221, 0.40) 0%,
-    rgba(243, 236, 221, 0.55) 50%,
-    rgba(243, 236, 221, 0.68) 100%
+    rgba(243, 236, 221, 0.16) 0%,
+    rgba(243, 236, 221, 0.24) 50%,
+    rgba(243, 236, 221, 0.34) 100%
   );
 }
 
-/* Let the film read as the hero shot, not sit behind an opaque card */
+/* Lighten the frame fill so more of the film shows through */
 .hero-frame {
-  background: rgba(243, 236, 221, 0.22);
+  background: linear-gradient(
+    180deg,
+    rgba(51, 42, 28, 0.18) 0%,
+    rgba(51, 42, 28, 0.28) 60%,
+    rgba(51, 42, 28, 0.22) 100%
+  );
   box-shadow: none;
   backdrop-filter: none;
+}
+
+.hero-frame h1,
+.hero-frame p.lede {
+  text-shadow:
+    0 1px 2px rgba(243, 236, 221, 0.92),
+    0 2px 18px rgba(243, 236, 221, 0.72);
+}
+
+/* Never hide the hero film on small screens */
+@media (max-width: 800px) {
+  .hero__video {
+    display: block;
+    opacity: 0.58;
+  }
 }

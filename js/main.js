@@ -461,6 +461,10 @@ if (contactForm && window.location.search) {
     window.addEventListener("load", tryPlayAll);
   }
 
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") tryPlayAll();
+  });
+
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -472,6 +476,6 @@ if (contactForm && window.location.search) {
 
   const unlock = () => tryPlayAll();
   ["touchstart", "scroll", "click"].forEach((evt) => {
-    window.addEventListener(evt, unlock, { passive: true });
+    window.addEventListener(evt, unlock, { once: true, passive: true });
   });
 })();
