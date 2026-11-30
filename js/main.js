@@ -62,12 +62,10 @@ function projectCardHTML(project) {
     : "";
   const clickable = project.video ? " is-video" : "";
   return `
-    <article class="project-card reveal${clickable}" data-category="${project.category}"${videoAttr}>
+    <article class="project-card reveal${clickable}"${videoAttr}>
       ${thumbHTML}
-      <span class="badge">${project.tag}</span>
       ${playBadge}
       <div class="overlay">
-        <span class="tag">${project.category} &middot; ${project.year}</span>
         <h3>${project.title}</h3>
         <p class="meta">${project.client}</p>
       </div>
@@ -154,23 +152,10 @@ if (featuredGrid && typeof PROJECTS !== "undefined") {
   featuredGrid.innerHTML = featured.map(projectCardHTML).join("");
 }
 
-// ---------- full portfolio grid + filters (work page) ----------
+// ---------- full portfolio grid (work page) ----------
 const fullGrid = document.querySelector("[data-project-grid]");
 if (fullGrid && typeof PROJECTS !== "undefined") {
   fullGrid.innerHTML = PROJECTS.map(projectCardHTML).join("");
-
-  const filterButtons = document.querySelectorAll("[data-filter]");
-  filterButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      filterButtons.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      const value = btn.getAttribute("data-filter");
-      fullGrid.querySelectorAll(".project-card").forEach((card) => {
-        const match = value === "All" || card.getAttribute("data-category") === value;
-        card.style.display = match ? "" : "none";
-      });
-    });
-  });
 }
 
 // project cards are injected into the DOM after the initial querySelectorAll
