@@ -30,9 +30,9 @@ const PROJECTS = [
     year: "2026",
     description: "A brand film for Christmas Elves.",
     featured: true,
-    image: "assets/work/video/christmas-elves-poster.jpg?v=3",
+    image: "assets/work/video/christmas-elves-poster.jpg?v=4",
     video: "assets/work/video/christmas-elves.mp4",
-    poster: "assets/work/video/christmas-elves-poster.jpg?v=3"
+    poster: "assets/work/video/christmas-elves-poster.jpg?v=4"
   },
   {
     id: "biohakd-ad-1",
