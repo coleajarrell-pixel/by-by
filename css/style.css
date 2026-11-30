@@ -1813,116 +1813,158 @@ body {
 .logo--footer .logo-mark { font-size: 41px; }
 @media (max-width: 600px) { .site-header .logo-mark { font-size: 22px; } .logo--footer .logo-mark { font-size: 36px; } }
 
-/* ---------- Homepage hero: muted Charleston loop, full-bleed ---------- */
-.hero {
-  background: var(--color-bg);
-}
-
-/* Drop decorative hero layers so they do not cover the film */
-.hero::before,
-.hero::after {
-  display: none;
-  animation: none;
-}
-
-.hero__bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  z-index: 0;
-  pointer-events: none;
-  border: 0;
-  border-radius: 0;
-}
-
-.hero__video {
-  /* Bulletproof cover: don't rely on object-fit alone (iOS may letterbox <video>) */
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: auto;
-  height: auto;
-  min-width: 100%;
-  min-height: 100%;
-  max-width: none;
-  transform: translate(-50%, -50%);
-  object-fit: cover;
-  object-position: center 42%;
-  display: block;
-  border: 0;
-  border-radius: 0;
-  /* Stronger film presence; type stays readable via wash + text shadow */
-  opacity: 0.58;
-  z-index: 1;
-}
-
-.hero__bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(243, 236, 221, 0.16) 0%,
-    rgba(243, 236, 221, 0.24) 50%,
-    rgba(243, 236, 221, 0.34) 100%
-  );
-}
-
-/* Lighten the frame fill so more of the film shows through */
-.hero-frame {
-  background: linear-gradient(
-    180deg,
-    rgba(51, 42, 28, 0.18) 0%,
-    rgba(51, 42, 28, 0.28) 60%,
-    rgba(51, 42, 28, 0.22) 100%
-  );
-  box-shadow: none;
-  backdrop-filter: none;
-}
-
-.hero-frame h1 {
-  text-shadow:
-    0 1px 2px rgba(243, 236, 221, 0.92),
-    0 2px 18px rgba(243, 236, 221, 0.72);
-}
-
-/* Never hide the hero film on small screens */
-@media (max-width: 800px) {
-  .hero__video {
-    display: block;
-    opacity: 0.58;
-  }
-}
-
-
 /* ==========================================================================
-   HERO REDESIGN
-   Full-color film, no cream haze, no frame/brackets. Text sits on a
-   soft dark gradient. Mobile type anchors to the bottom.
+   Homepage typography hero + About film hero
    ========================================================================== */
 
+/* --- Homepage: text-only, centered on the site's warm cream --- */
 .hero {
-  background: #1a1510;
+  position: relative;
+  background: var(--color-bg);
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
-  align-items: flex-end;
-  justify-content: flex-start;
-  padding: 0 0 88px;
+  align-items: center;
+  justify-content: center;
+  padding: 140px 0 96px;
   overflow: hidden;
+  text-align: center;
 }
 
 .hero::before,
 .hero::after {
+  content: none;
   display: none;
   animation: none;
 }
 
-.hero__bg {
+.hero .container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  text-align: center;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 36px;
+  color: var(--color-text);
+  text-shadow: none;
+}
+
+.hero-copy h1 em {
+  font-style: italic;
+  color: var(--color-accent);
+  text-shadow: none;
+}
+
+.hero-copy .hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hero .btn-primary {
+  background: var(--color-accent);
+  color: var(--color-on-dark);
+  border-color: transparent;
+}
+
+.hero .btn-primary:hover {
+  background: var(--color-accent-hover);
+  border-color: transparent;
+  color: var(--color-on-dark);
+}
+
+.hero .btn-outline {
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.hero .btn-outline:hover {
+  background: transparent;
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 100svh;
+    padding: 120px 0 72px;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-copy h1 {
+    font-size: clamp(2.2rem, 10vw, 3.1rem);
+    margin-bottom: 28px;
+  }
+  .hero-copy .hero-actions {
+    gap: 12px;
+  }
+}
+
+/* --- About: full-color film hero (approved homepage treatment) --- */
+.hero--film {
+  background: #1a1510;
+  align-items: flex-end;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 0 0 88px;
+}
+
+.hero--film .container {
+  justify-content: flex-start;
+}
+
+.hero--film .hero-copy {
+  max-width: 860px;
+  margin: 0;
+  text-align: left;
+}
+
+.hero--film .hero-copy .eyebrow {
+  color: #e4a264;
+}
+
+.hero--film .hero-copy h1 {
+  font-size: clamp(2.85rem, 6.2vw, 4.85rem);
+  color: #f3ecdd;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), 0 8px 28px rgba(0, 0, 0, 0.4);
+  margin: 0 0 20px;
+}
+
+.hero--film .hero-copy h1 em {
+  color: #c45c32;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), 0 8px 28px rgba(0, 0, 0, 0.4);
+}
+
+.hero--film .hero-copy .lede {
+  color: rgba(243, 236, 221, 0.86);
+  max-width: 580px;
+  font-size: 1.08rem;
+  margin: 0;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+.hero--film .hero__bg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1932,7 +1974,7 @@ body {
   pointer-events: none;
 }
 
-.hero__video {
+.hero--film .hero__video {
   position: absolute;
   top: 50%;
   left: 50%;
@@ -1952,7 +1994,7 @@ body {
 }
 
 /* Soft top scrim so the nav stays readable; dark wash at the bottom-left for type */
-.hero__bg::before {
+.hero--film .hero__bg::before {
   content: "";
   position: absolute;
   left: 0;
@@ -1964,7 +2006,7 @@ body {
   background: linear-gradient(180deg, rgba(20, 16, 12, 0.42) 0%, rgba(20, 16, 12, 0) 100%);
 }
 
-.hero__bg::after {
+.hero--film .hero__bg::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1975,129 +2017,66 @@ body {
     linear-gradient(90deg, rgba(20, 16, 12, 0.38) 0%, rgba(20, 16, 12, 0.12) 46%, rgba(20, 16, 12, 0) 70%);
 }
 
-.hero .container {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-}
-
-.hero-copy {
-  position: relative;
-  z-index: 1;
-  max-width: 860px;
-  padding: 0;
-  background: none;
-  border: 0;
-  box-shadow: none;
-  backdrop-filter: none;
-}
-
-.hero-copy h1 {
-  font-size: clamp(2.85rem, 6.2vw, 4.85rem);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  margin: 0 0 32px;
-  color: #f3ecdd;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), 0 8px 28px rgba(0, 0, 0, 0.4);
-}
-
-.hero-copy h1 em {
-  font-style: italic;
-  color: #c45c32;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), 0 8px 28px rgba(0, 0, 0, 0.4);
-}
-
-.hero-copy .hero-actions {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-/* View Our Work stays terracotta; Build Your Shoot becomes a solid cream button */
-.hero .btn-primary {
-  background: var(--color-accent);
-  color: #f3ecdd;
-  border-color: var(--color-accent);
-}
-
-.hero .btn-primary:hover {
-  background: var(--color-accent-hover);
-  border-color: var(--color-accent-hover);
-  color: #f3ecdd;
-}
-
-.hero .btn-outline {
-  background: #f3ecdd;
-  color: #332a1c;
-  border: 2px solid #f3ecdd;
-}
-
-.hero .btn-outline:hover {
-  background: transparent;
-  color: #f3ecdd;
-  border-color: #f3ecdd;
-}
-
-/* Light nav over the full-color hero; scrolled bar keeps the cream treatment */
-body:has(.hero) .site-header:not(.is-scrolled) {
+/* Light nav over the film; scrolled bar keeps the cream treatment */
+body:has(.hero--film) .site-header:not(.is-scrolled) {
   background: transparent;
   border-bottom-color: transparent;
 }
 
-body:has(.hero) .site-header:not(.is-scrolled) .logo-w {
+body:has(.hero--film) .site-header:not(.is-scrolled) .logo-w {
   color: #f3ecdd;
 }
 
-body:has(.hero) .site-header:not(.is-scrolled) .logo-p {
+body:has(.hero--film) .site-header:not(.is-scrolled) .logo-p {
   color: #e4a264;
 }
 
-body:has(.hero) .site-header:not(.is-scrolled) .nav-links a {
+body:has(.hero--film) .site-header:not(.is-scrolled) .nav-links a {
   color: rgba(243, 236, 221, 0.86);
 }
 
-body:has(.hero) .site-header:not(.is-scrolled) .nav-links a:hover,
-body:has(.hero) .site-header:not(.is-scrolled) .nav-links a.active {
+body:has(.hero--film) .site-header:not(.is-scrolled) .nav-links a:hover,
+body:has(.hero--film) .site-header:not(.is-scrolled) .nav-links a.active {
   color: #f3ecdd;
 }
 
-body:has(.hero) .site-header:not(.is-scrolled) .nav-links a.active::after {
+body:has(.hero--film) .site-header:not(.is-scrolled) .nav-links a.active::after {
   background: #e4a264;
 }
 
-body:has(.hero) .site-header:not(.is-scrolled) .nav-toggle span {
+body:has(.hero--film) .site-header:not(.is-scrolled) .nav-toggle span {
   background: #f3ecdd;
 }
 
-body:has(.hero) .site-header:not(.is-scrolled) .nav-cta .btn-outline {
+body:has(.hero--film) .site-header:not(.is-scrolled) .nav-cta .btn-outline {
   color: #f3ecdd;
   border-color: rgba(243, 236, 221, 0.85);
   background: transparent;
 }
 
-body:has(.hero) .site-header:not(.is-scrolled) .nav-cta .btn-outline:hover {
+body:has(.hero--film) .site-header:not(.is-scrolled) .nav-cta .btn-outline:hover {
   background: #f3ecdd;
   color: #332a1c;
   border-color: #f3ecdd;
 }
 
 @media (max-width: 640px) {
-  .hero {
+  .hero--film {
     min-height: 100svh;
     padding: 0 0 36px;
     align-items: flex-end;
   }
-  .hero-copy h1 {
+  .hero--film .hero-copy h1 {
     font-size: clamp(2.4rem, 11vw, 3.2rem);
-    margin-bottom: 24px;
+    margin-bottom: 16px;
   }
-  .hero__bg::before {
+  .hero--film .hero__bg::before {
     height: 120px;
   }
 }
 
 @media (max-width: 800px) {
-  .hero__video {
+  .hero--film .hero__video {
     display: block;
     opacity: 1;
   }

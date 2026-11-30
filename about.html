@@ -23,7 +23,7 @@
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
- <link rel="stylesheet" href="css/style.css?v=36">
+ <link rel="stylesheet" href="css/style.css?v=37">
 </head>
 <body>
 
@@ -49,11 +49,20 @@
  </header>
 
  <main>
- <section class="page-hero">
+ <section class="hero hero--film">
+ <div class="hero__bg" aria-hidden="true">
+ <video class="hero__video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/work/charleston/charleston-loop-poster.jpg?v=4">
+ <source src="assets/work/charleston/charleston-loop-mobile.mp4?v=4" type="video/mp4" media="(max-width: 800px)">
+ <source src="assets/work/charleston/charleston-loop.mp4?v=4" type="video/mp4">
+ <source src="assets/work/charleston/charleston-loop.webm?v=4" type="video/webm">
+ </video>
+ </div>
  <div class="container">
+ <div class="hero-copy">
  <span class="eyebrow">About Us</span>
  <h1>Named for a promise: <em>we deliver.</em></h1>
  <p class="lede">By &amp; By Productions is a media company built around one idea: great stories, delivered fast.</p>
+ </div>
  </div>
  </section>
 
