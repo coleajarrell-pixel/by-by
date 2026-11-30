@@ -426,9 +426,9 @@ if (contactForm && window.location.search) {
   }
 }
 
-// Background film loop (homepage About teaser and About story): force muted autoplay, including iOS
+// Background film loop (homepage hero): force muted autoplay, including iOS
 (function () {
-  const reels = document.querySelectorAll(".home-about__video");
+  const reels = document.querySelectorAll(".hero__video");
   if (!reels.length) return;
 
   const tryPlay = (video) => {

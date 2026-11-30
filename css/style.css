@@ -1810,26 +1810,19 @@ body {
 .logo--footer .logo-mark { font-size: 41px; }
 @media (max-width: 600px) { .site-header .logo-mark { font-size: 22px; } .logo--footer .logo-mark { font-size: 36px; } }
 
-/* ---------- Homepage About teaser: muted Charleston loop behind copy ---------- */
-.home-about {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  max-width: none;
-  margin-inline: 0;
-  border: 0;
-  border-radius: 0;
+/* ---------- Homepage hero: muted Charleston loop, full-bleed ---------- */
+.hero {
   background: var(--color-bg);
 }
 
-/* Full-bleed breakout if a parent ever constrains width */
-.home-about {
-  width: 100vw;
-  max-width: 100vw;
-  margin-inline: calc(50% - 50vw);
+/* Drop decorative hero layers so they do not cover the film */
+.hero::before,
+.hero::after {
+  display: none;
+  animation: none;
 }
 
-.home-about__bg {
+.hero__bg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1841,7 +1834,7 @@ body {
   border-radius: 0;
 }
 
-.home-about__video {
+.hero__video {
   /* Bulletproof cover: don't rely on object-fit alone (iOS may letterbox <video>) */
   position: absolute;
   top: 50%;
@@ -1862,7 +1855,7 @@ body {
   z-index: 1;
 }
 
-.home-about__bg::after {
+.hero__bg::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1876,8 +1869,9 @@ body {
   );
 }
 
-.home-about__content {
-  position: relative;
-  z-index: 1;
+/* Let the film read as the hero shot, not sit behind an opaque card */
+.hero-frame {
+  background: rgba(243, 236, 221, 0.22);
+  box-shadow: none;
+  backdrop-filter: none;
 }
-
