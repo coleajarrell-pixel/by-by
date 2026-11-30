@@ -1817,10 +1817,9 @@ body {
    Homepage typography hero + About film hero
    ========================================================================== */
 
-/* --- Homepage: text-only, centered on the site's warm cream --- */
+/* --- Homepage: text-only, centered, v18 subtler warm tone (731850f) --- */
 .hero {
   position: relative;
-  background: var(--color-bg);
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
@@ -1829,13 +1828,32 @@ body {
   padding: 140px 0 96px;
   overflow: hidden;
   text-align: center;
+  background:
+    radial-gradient(ellipse 52% 48% at 86% 18%, rgba(168, 83, 42, 0.15) 0%, rgba(168, 83, 42, 0.05) 50%, transparent 74%),
+    radial-gradient(ellipse 56% 52% at 14% 86%, rgba(218, 142, 72, 0.16) 0%, rgba(218, 142, 72, 0.05) 52%, transparent 76%),
+    radial-gradient(ellipse 46% 42% at 82% 88%, rgba(168, 83, 42, 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 58% 52% at 48% 50%, rgba(252, 248, 240, 0.92) 0%, rgba(246, 239, 226, 0.55) 64%, transparent 100%),
+    linear-gradient(135deg, #f0e5d2 0%, #f6efe2 45%, #efe2ce 100%);
 }
 
-.hero::before,
-.hero::after {
+/* Keep the early marsh-sketch ::before off; restore the v18 soft ambient glow */
+.hero::before {
   content: none;
   display: none;
-  animation: none;
+}
+
+.hero::after {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: -10%;
+  background:
+    radial-gradient(circle at 78% 26%, rgba(168, 83, 42, 0.11) 0%, transparent 45%),
+    radial-gradient(circle at 22% 76%, rgba(218, 148, 84, 0.12) 0%, transparent 48%);
+  filter: blur(30px);
+  pointer-events: none;
+  z-index: 0;
+  animation: heroAmbientShift 16s ease-in-out infinite alternate;
 }
 
 .hero .container {
@@ -1928,6 +1946,15 @@ body {
   justify-content: flex-start;
   text-align: left;
   padding: 0 0 88px;
+}
+
+.hero--film::before,
+.hero--film::after {
+  content: none;
+  display: none;
+  animation: none;
+  filter: none;
+  background: none;
 }
 
 .hero--film .container {
