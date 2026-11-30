@@ -24,15 +24,15 @@ const PROJECTS = [
   {
     id: "christmas-elves-1",
     title: "Christmas Elves",
-    client: "Brand Film",
+    client: "Brand Ad Film",
     category: "Brand Film",
     tag: "Film",
     year: "2026",
     description: "A brand film for Christmas Elves.",
     featured: true,
-    image: "assets/work/video/christmas-elves-poster.jpg",
+    image: "assets/work/video/christmas-elves-poster.jpg?v=2",
     video: "assets/work/video/christmas-elves.mp4",
-    poster: "assets/work/video/christmas-elves-poster.jpg"
+    poster: "assets/work/video/christmas-elves-poster.jpg?v=2"
   },
   {
     id: "biohakd-ad-1",
