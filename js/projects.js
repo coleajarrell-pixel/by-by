@@ -22,6 +22,28 @@
 
 const PROJECTS = [
   {
+    id: "bluedoor-1",
+    title: "Blue Door",
+    client: "Brand and lifestyle photography",
+    category: "Photography",
+    tag: "Photo",
+    year: "2026",
+    description: "Lifestyle photography at Blue Door, a Charleston drink and social bar.",
+    featured: true,
+    image: "assets/work/bluedoor/bluedoor-1.jpg?v=4"
+  },
+  {
+    id: "palma-1",
+    title: "Palma Day Club",
+    client: "Hospitality and lifestyle photography",
+    category: "Photography",
+    tag: "Photo",
+    year: "2026",
+    description: "Poolside day club coverage for Palma Day Club, Charleston, SC.",
+    featured: true,
+    image: "assets/work/palma/palma-6.jpg"
+  },
+  {
     id: "christmas-elves-1",
     title: "Christmas Elves",
     client: "Brand Ad Film",
@@ -57,28 +79,6 @@ const PROJECTS = [
     description: "Gym photography for Sawdog Fitness, a pre-workout and fitness brand.",
     featured: true,
     image: "assets/work/sawdog/sawdog-fitness-1.jpg"
-  },
-  {
-    id: "palma-1",
-    title: "Palma Day Club",
-    client: "Hospitality and lifestyle photography",
-    category: "Photography",
-    tag: "Photo",
-    year: "2026",
-    description: "Poolside day club coverage for Palma Day Club, Charleston, SC.",
-    featured: true,
-    image: "assets/work/palma/palma-6.jpg"
-  },
-  {
-    id: "bluedoor-1",
-    title: "Blue Door",
-    client: "Brand and lifestyle photography",
-    category: "Photography",
-    tag: "Photo",
-    year: "2026",
-    description: "Lifestyle photography at Blue Door, a Charleston drink and social bar.",
-    featured: true,
-    image: "assets/work/bluedoor/bluedoor-1.jpg?v=4"
   },
   {
     id: "groovers-charleston-1",
