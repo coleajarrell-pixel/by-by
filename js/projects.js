@@ -48,6 +48,17 @@ const PROJECTS = [
     poster: "assets/work/video/biohakd-ad-1-poster.jpg"
   },
   {
+    id: "sawdog-fitness-1",
+    title: "Sawdog Fitness",
+    client: "Fitness brand photography",
+    category: "Photography",
+    tag: "Photo",
+    year: "2026",
+    description: "Gym photography for Sawdog Fitness, a pre-workout and fitness brand.",
+    featured: true,
+    image: "assets/work/sawdog/sawdog-fitness-1.jpg"
+  },
+  {
     id: "palma-1",
     title: "Palma Day Club",
     client: "Hospitality and lifestyle photography",

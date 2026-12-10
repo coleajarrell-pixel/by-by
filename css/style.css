@@ -723,11 +723,18 @@ p {
 
 /* ---------- client logo strip ---------- */
 
+/* Flex layout so a short last row (e.g. 7 logos = 4 + 3) is centered. */
 .client-strip {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 14px;
   align-items: stretch;
+}
+
+.client-strip > .client-card {
+  flex: 0 0 calc((100% - 3 * 14px) / 4);
+  max-width: calc((100% - 3 * 14px) / 4);
 }
 
 .client-card {
@@ -744,11 +751,17 @@ p {
 }
 
 @media (max-width: 960px) {
-  .client-strip { grid-template-columns: repeat(3, 1fr); }
+  .client-strip > .client-card {
+    flex-basis: calc((100% - 2 * 14px) / 3);
+    max-width: calc((100% - 2 * 14px) / 3);
+  }
 }
 
 @media (max-width: 560px) {
-  .client-strip { grid-template-columns: repeat(2, 1fr); }
+  .client-strip > .client-card {
+    flex-basis: calc((100% - 14px) / 2);
+    max-width: calc((100% - 14px) / 2);
+  }
 }
 
 .client-card--dark {
