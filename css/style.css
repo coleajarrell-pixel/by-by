@@ -1129,6 +1129,37 @@ p {
   color: var(--color-text-muted);
 }
 
+/* ---------- Google review button ---------- */
+
+.site-footer .google-review-btn,
+.info-card .google-review-btn {
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px 16px;
+  font-size: 0.82rem;
+  border-radius: 999px;
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.site-footer .google-review-btn:hover,
+.info-card .google-review-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.google-review-btn__star {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  fill: var(--color-accent);
+}
+
+.info-card .google-review-btn {
+  margin-top: 4px;
+}
+
 /* ---------- reveal animation ---------- */
 
 /* Visible by default (no-JS / IntersectionObserver-unsupported fallback).
