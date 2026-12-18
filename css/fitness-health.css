@@ -136,3 +136,28 @@ body:has(.fh-hero) .site-header:not(.is-scrolled) .nav-cta .btn-outline,
 body.fh-page:has(.page-hero) .site-header:not(.is-scrolled) .nav-cta .btn-outline { color: var(--fh-cream); border-color: rgba(243, 236, 221, 0.5); }
 body:has(.fh-hero) .site-header:not(.is-scrolled) .nav-cta .btn-outline:hover,
 body.fh-page:has(.page-hero) .site-header:not(.is-scrolled) .nav-cta .btn-outline:hover { border-color: var(--fh-cream); background: rgba(243, 236, 221, 0.1); }
+
+/* ---------- homepage hero fills the screen (Dec 17, 2026) ---------- */
+.fh-hero--full { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; box-sizing: border-box; }
+.fh-hero--full .container { width: 100%; }
+@media (min-width: 901px) {
+  .fh-hero--full .fh-hero__media { width: min(100%, calc((100svh - 260px) * 0.92)); justify-self: end; }
+}
+@media (max-width: 900px) {
+  .fh-hero--full .container { align-content: center; }
+  .fh-hero--full .fh-hero__media { width: min(100%, 520px); margin-inline: auto; }
+}
+
+
+/* mobile menu: readable link colors on the light slide-out panel (Dec 17, 2026) */
+@media (max-width: 1023px) {
+  .site-header .nav-links a,
+  body:has(.fh-hero) .site-header:not(.is-scrolled) .nav-links a,
+  body.fh-page:has(.page-hero) .site-header:not(.is-scrolled) .nav-links a { color: var(--color-text-muted); }
+  .site-header .nav-links a:hover,
+  .site-header .nav-links a.active,
+  body:has(.fh-hero) .site-header:not(.is-scrolled) .nav-links a:hover,
+  body:has(.fh-hero) .site-header:not(.is-scrolled) .nav-links a.active,
+  body.fh-page:has(.page-hero) .site-header:not(.is-scrolled) .nav-links a:hover,
+  body.fh-page:has(.page-hero) .site-header:not(.is-scrolled) .nav-links a.active { color: var(--color-text); }
+}
