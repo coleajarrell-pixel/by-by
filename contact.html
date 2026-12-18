@@ -4,12 +4,12 @@
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <title>Contact | By &amp; By Productions</title>
- <meta name="description" content="Start a project with By &amp; By Productions, a media company based in Charleston, SC.">
+ <meta name="description" content="Start a project with By &amp; By Productions, a video and photo production company.">
  <link rel="canonical" href="https://byandbyproductions.com/contact.html">
  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
  <meta property="og:title" content="Contact | By &amp; By Productions">
- <meta property="og:description" content="Start a project with By &amp; By Productions, a media company based in Charleston, SC.">
+ <meta property="og:description" content="Start a project with By &amp; By Productions, a video and photo production company.">
  <meta property="og:type" content="website">
  <meta property="og:url" content="https://byandbyproductions.com/contact.html">
  <meta property="og:image" content="https://byandbyproductions.com/assets/images/og-share.png">
@@ -19,14 +19,15 @@
   <meta property="og:image:alt" content="By &amp; By Productions">
  <meta name="twitter:card" content="summary_large_image">
  <meta name="twitter:title" content="Contact | By &amp; By Productions">
- <meta name="twitter:description" content="Start a project with By &amp; By Productions, a media company based in Charleston, SC.">
+ <meta name="twitter:description" content="Start a project with By &amp; By Productions, a video and photo production company.">
  <meta name="twitter:image" content="https://byandbyproductions.com/assets/images/og-share.png">
  <link rel="preconnect" href="https://fonts.googleapis.com">
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
  <link rel="stylesheet" href="css/style.css?v=40">
+ <link rel="stylesheet" href="css/fitness-health.css?v=1">
 </head>
-<body>
+<body class="fh-page">
 
  <header class="site-header">
  <div class="container nav-inner">
@@ -54,7 +55,7 @@
  <div class="container">
  <span class="eyebrow">Contact</span>
  <h1>Let's tell your story.</h1>
- <p class="lede">Tell us a little about your project and we'll get back to you fast.</p>
+ <p class="lede">Tell us about your brand. We'll reply fast.</p>
  </div>
  </section>
 
@@ -82,13 +83,24 @@
  <input type="email" id="email" name="email" placeholder="you@example.com" required>
  </div>
  <div class="form-row">
+ <label for="business-type">Type of Business</label>
+ <select id="business-type" name="business-type">
+ <option>Brand / Business</option>
+ <option>Fitness &amp; Wellness</option>
+ <option>Hospitality / Events</option>
+ <option>Other</option>
+ </select>
+ </div>
+ <div class="form-row">
  <label for="project-type">Project Type</label>
  <select id="project-type" name="project-type">
  <option>Brand Film</option>
- <option>Documentary</option>
- <option>Commercial &amp; Advertising</option>
+ <option>Social Reels</option>
+ <option>Commercial</option>
  <option>Photography</option>
- <option>Aerial / Drone</option>
+ <option>Event Coverage</option>
+ <option>Footage Recut</option>
+ <option>Starter Pack</option>
  <option>Something Else</option>
  </select>
  </div>
@@ -131,7 +143,7 @@
  <div class="footer-top">
  <div>
  <a href="index.html" class="logo logo--text logo--footer" aria-label="By &amp; By Productions"><span class="logo-mark" aria-hidden="true"><span class="logo-w">By &amp; By</span><span class="logo-p">Productions</span></span><span>Charleston, S.C.</span></a>
- <p style="margin-top:16px; font-size:0.9rem;">A media company crafting brand films, documentaries, commercials, and photography.</p>
+ <p style="margin-top:16px; font-size:0.9rem;">A media company crafting brand films, social reels, commercials, photography and event coverage.</p>
  </div>
  <div>
  <h4>Site</h4>
@@ -146,16 +158,11 @@
  <div>
  <h4>Services</h4>
  <ul>
- <li><a href="services.html#service-brand-films">Brand Films</a></li>
- <li><a href="services.html#service-documentary">Documentary</a></li>
- <li><a href="services.html#service-commercial">Commercial</a></li>
- <li><a href="services.html#service-photography">Photography</a></li>
- <li><a href="services.html#service-aerial">Aerial &amp; Drone</a></li>
- <li><a href="services.html#service-post">Post-Production</a></li>
- <li><a href="drone-videography-charleston.html">Charleston Drone Videography</a></li>
- <li><a href="restaurant-bar-video-charleston.html">Restaurant &amp; Bar Video in Charleston</a></li>
- <li><a href="event-videography-charleston.html">Event Videography in Charleston</a></li>
- <li><a href="brand-films-charleston.html">Brand Films &amp; Commercials in Charleston</a></li>
+ <li><a href="services.html#brand-films">Brand Films</a></li>
+ <li><a href="services.html#social-reels">Social Reels</a></li>
+ <li><a href="services.html#commercial">Commercial</a></li>
+ <li><a href="services.html#photography">Photography</a></li>
+ <li><a href="services.html#events">Events</a></li>
  </ul>
  </div>
  <div>
@@ -175,6 +182,6 @@
  </footer>
 
  <script src="js/main.js?v=33"></script>
- <script src="js/clapper.js?v=19" defer></script>
+ <script src="js/clapper.js?v=20" defer></script>
 </body>
 </html>

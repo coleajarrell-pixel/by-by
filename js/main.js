@@ -234,7 +234,7 @@ const SCOPE_CATALOG = {
     title: "Hero Brand Film",
     projectType: "Brand Film",
     weight: 1.0,
-    format: "4K 24fps Cinema",
+    format: "4K Cinema",
     deliverables: [
       "Hero brand film (2–3 min graded master)",
       "Pre-shoot creative treatment & shot list planning"

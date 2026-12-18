@@ -16,7 +16,7 @@
   - `color`: a CSS gradient placeholder, used only if neither
     `image` nor `video` is set.
 
-  Order: film and brand/hospitality first, nightlife events last.
+  Order: film and brand work first, events last.
   ------------------------------------------------------------------
 */
 

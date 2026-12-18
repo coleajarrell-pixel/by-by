@@ -39,7 +39,7 @@
       '<div class="bb-clap__stripes" aria-hidden="true"></div>' +
       '<div class="bb-clap__row"><span>By &amp; By</span><span>Scene <b data-s>1</b> · Take <b data-t>1</b></span></div>' +
       '<p class="bb-clap__line" data-l></p>' +
-      '<a class="bb-clap__cta" href="contact.html">Roll on your project →</a>' +
+      '<a class="bb-clap__cta" href="/contact.html">Roll on your project →</a>' +
     '</div>' +
     '<button class="bb-clap__btn" type="button" aria-label="Clap the slate — action!" aria-expanded="false" aria-controls="bb-slate">' +
       '<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">' +
