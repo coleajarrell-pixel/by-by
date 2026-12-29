@@ -43,3 +43,37 @@
 .value-card p a { font-weight: 600; border-bottom: 1px solid var(--color-accent); }
 #med-spa, #brand-films, #photo-recut-aerial, #start, #work, #services-hub { scroll-margin-top: 90px; }
 .hero-lede { margin-top: 18px; }
+
+/* Wellness photo gallery (BioHAKD shoot) */
+.wl-gallery__lede { margin: 10px 0 0; color: var(--color-text-muted); }
+.wl-gallery { display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 16px; width: 100%; }
+.wl-gallery__item { margin: 0; min-width: 0; position: relative; overflow: hidden; border-radius: var(--radius); background: var(--color-surface-2); border: 1px solid var(--color-border); box-sizing: border-box; }
+.wl-gallery__item picture { position: absolute; inset: 0; display: block; }
+.wl-gallery__item img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.wl-gallery__item:hover img { transform: scale(1.03); }
+.wl-gallery__item--portrait { aspect-ratio: 2 / 3; }
+.wl-gallery__item--logo { grid-area: 1 / 1 / 2 / 5; }
+.wl-gallery__item--red-light { grid-area: 1 / 5 / 2 / 14; }
+.wl-gallery__item--hyperbaric { grid-area: 2 / 1 / 3 / 10; }
+.wl-gallery__item--sauna { grid-area: 2 / 10 / 3 / 14; }
+.wl-gallery__item--hyperbaric img { object-position: 35% 50%; }
+
+@media (max-width: 900px) {
+  .wl-gallery { gap: 12px; }
+}
+
+@media (max-width: 560px) {
+  .wl-gallery { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .wl-gallery__item,
+  .wl-gallery__item--logo,
+  .wl-gallery__item--red-light,
+  .wl-gallery__item--hyperbaric,
+  .wl-gallery__item--sauna { grid-area: auto / 1 / auto / -1; }
+  .wl-gallery__item--portrait { aspect-ratio: 4 / 5; }
+  .wl-gallery__item--landscape { aspect-ratio: 3 / 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wl-gallery__item img { transition: none; }
+  .wl-gallery__item:hover img { transform: none; }
+}
