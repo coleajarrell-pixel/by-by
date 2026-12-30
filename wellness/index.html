@@ -27,7 +27,7 @@
  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
  <link rel="stylesheet" href="../css/style.css?v=40">
  <link rel="stylesheet" href="../css/service-pages.css?v=1">
- <link rel="stylesheet" href="../css/wellness.css?v=6">
+ <link rel="stylesheet" href="../css/wellness.css?v=7">
  <link rel="stylesheet" href="../css/fitness-health.css?v=1">
  <script type="application/ld+json">
 {
@@ -146,11 +146,11 @@
  <p class="lede">Reels, provider intros and photos for med spas and clinics.</p>
  <div class="hero-actions">
  <a href="../contact.html" class="btn btn-primary">Start a Project <span class="btn-arrow">&rarr;</span></a>
- <a href="#work" class="btn btn-outline">See our work</a>
+ <a href="#photos" class="btn btn-outline">See our work</a>
  </div>
  </div>
  <div class="fh-hero__media fh-hero__single">
- <figure>
+ <figure id="brand-film">
  <video data-fh-hero autoplay muted loop playsinline preload="metadata" poster="../assets/work/video/biohakd-ad-1-poster.jpg" aria-label="BioHAKD Longevity Lounge brand ad">
  <source src="../assets/work/video/biohakd-ad-1.mp4" type="video/mp4">
  </video>
@@ -165,34 +165,14 @@
  <div class="fh-hub reveal">
  <div class="fh-hub__item" id="med-spa"><h3>Med Spa &amp; Aesthetics Content</h3><p>Treatment reels and provider intros.</p></div>
  <a href="../fitness/" id="gyms"><h3>Gym &amp; Fitness Studio Content</h3><p>Class reels and coach intros. &rarr;</p></a>
- <a href="#work" id="brand-films"><h3>Wellness Brand Films</h3><p>Short brand films and ads. &rarr;</p></a>
+ <a href="#brand-film" id="brand-films"><h3>Wellness Brand Films</h3><p>Short brand films and ads. &rarr;</p></a>
  <div class="fh-hub__item" id="photo-recut-aerial"><h3>Photo, Recut &amp; Aerial B-roll</h3><p>Photo sets, recut reels and aerials.</p></div>
  </div>
  </div>
  </section>
 
- <section class="section fh-dark" id="work">
- <div class="container">
- <div class="section-head reveal">
- <span class="eyebrow">Our work</span>
- <h2>Wellness work.</h2>
- </div>
- <div class="wl-proof wl-proof--single reveal">
- <figure class="wl-proof__item wl-proof__item--video">
- <video controls preload="metadata" playsinline poster="../assets/work/video/biohakd-ad-1-poster.jpg" aria-label="BioHAKD Longevity Lounge brand ad, 23 seconds, vertical">
- <source src="../assets/work/video/biohakd-ad-1.mp4" type="video/mp4">
- </video>
- <figcaption><h3>BioHAKD Longevity Lounge</h3><span class="svc-project__meta">Brand ad film &middot; 0:23 &middot; vertical</span></figcaption>
- </figure>
- </div>
- <div class="work-cta-row reveal" style="text-align:center; margin-top:32px;">
- <a href="../work.html" class="btn btn-outline">View Full Portfolio &rarr;</a>
- </div>
- </div>
- </section>
-
-
  <section class="section section--alt" id="photos">
+ <span id="work" class="fh-work-anchor" aria-hidden="true"></span>
  <div class="container">
  <div class="section-head reveal">
  <span class="eyebrow">Photography</span>
@@ -224,6 +204,10 @@
  <img src="../assets/work/wellness/wellness-hyperbaric-chamber.jpg" alt="Hyperbaric chamber in a treatment room" width="2000" height="1375" loading="lazy" decoding="async">
  </picture>
  </figure>
+ </div>
+ <div class="fh-portfolio-actions reveal">
+  <a href="../assets/work/video/biohakd-ad-1.mp4" class="btn btn-outline" id="watch-brand-film">Watch BioHAKD Ad &rarr;</a>
+  <a href="../work.html" class="btn btn-outline">View Full Portfolio &rarr;</a>
  </div>
  </div>
  </section>
@@ -334,5 +318,48 @@
  <script src="../js/main.js?v=33"></script>
  <script src="../js/clapper.js?v=20" defer></script>
 <script src="../js/fitness-health.js?v=1" defer></script>
+ <dialog class="fh-film-dialog" id="fh-film-dialog" aria-label="BioHAKD Longevity Lounge brand ad">
+ <button type="button" class="fh-film-dialog__close" aria-label="Close video">&times;</button>
+ <video controls playsinline preload="none" poster="../assets/work/video/biohakd-ad-1-poster.jpg" aria-label="BioHAKD Longevity Lounge brand ad, 23 seconds, vertical"></video>
+ </dialog>
+ <script>
+ (function () {
+   var link = document.getElementById("watch-brand-film");
+   var brandCard = document.getElementById("brand-films");
+   var dialog = document.getElementById("fh-film-dialog");
+   if (!link || !dialog || typeof dialog.showModal !== "function") return;
+   var player = dialog.querySelector("video");
+   var hero = document.querySelector("video[data-fh-hero]");
+   var resume = false;
+   var opener = link;
+   function openFilm() {
+     opener = document.activeElement || link;
+     resume = !hero.paused;
+     hero.pause();
+     player.src = link.href;
+     player.currentTime = 0;
+     player.muted = false;
+     dialog.showModal();
+     player.play().catch(function () {});
+   }
+   link.addEventListener("click", function (e) {
+     e.preventDefault();
+     openFilm();
+   });
+   brandCard.addEventListener("click", function (e) {
+     e.preventDefault();
+     openFilm();
+   });
+   dialog.querySelector("button").addEventListener("click", function () { dialog.close(); });
+   dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+   dialog.addEventListener("close", function () {
+     player.pause();
+     player.removeAttribute("src");
+     player.load();
+     if (resume) hero.play().catch(function () {});
+     opener.focus({ preventScroll: true });
+   });
+ })();
+ </script>
 </body>
 </html>

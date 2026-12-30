@@ -93,3 +93,18 @@
  .wl-gallery__item.ft-gallery__c,
  .wl-gallery__item.ft-gallery__d { grid-area: auto / 1 / auto / -1; }
 }
+
+/* Portfolio links below the landing page photo galleries */
+#photos { position: relative; }
+.fh-work-anchor { position: absolute; top: 0; left: 0; width: 1px; height: 1px; pointer-events: none; }
+.fh-portfolio-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 36px; }
+#brand-film { scroll-margin-top: 110px; }
+.fh-portfolio-actions .btn-outline { color: var(--fh-dark, #221b13); border-color: rgba(34, 27, 19, 0.55); }
+.fh-portfolio-actions .btn-outline:hover { background: var(--fh-dark, #221b13); border-color: var(--fh-dark, #221b13); color: #f3ecdd; }
+
+/* On-demand player for the BioHAKD ad */
+.fh-film-dialog { padding: 44px 12px 12px; border: 1px solid rgba(243, 236, 221, 0.2); border-radius: 12px; background: #221b13; color: #f3ecdd; width: min(440px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 24px); box-sizing: border-box; }
+.fh-film-dialog::backdrop { background: rgba(12, 9, 6, 0.82); }
+.fh-film-dialog video { display: block; width: 100%; height: min(calc(100dvh - 90px), 710px); object-fit: contain; background: #111; border-radius: 6px; }
+.fh-film-dialog__close { position: absolute; top: 4px; right: 8px; width: 36px; height: 36px; border: 0; background: transparent; color: #f3ecdd; font-size: 30px; line-height: 1; cursor: pointer; }
+.fh-film-dialog__close:focus-visible { outline: 2px solid #f3ecdd; outline-offset: -2px; }
